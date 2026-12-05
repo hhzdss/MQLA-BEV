@@ -26,7 +26,7 @@ pillar_voxel_size = [0.2, 0.2, 15.0]
 pillar_grid_size = [768, 608, 1]
 image_size = [256, 704]
 feature_size = [32, 88]
-max_epochs = 12
+max_epochs = 40
 
 model = dict(
     type='PohangQualityAwareSingleFusionNoSafety',

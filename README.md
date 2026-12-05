@@ -17,7 +17,7 @@ The model maps camera and LiDAR features to a shared BEV space, dynamically weig
 
 ## Files
 
-- `singlefusion_attention.py`: model and training configuration.
+- `config.py`: model and training configuration.
 - `singlefusion.py`: detector, quality-aware fusion module, dataset adapter, and hooks.
 - `corruptions.py`: online corruption transforms and virtual-sample dataset.
 - `weather_assets/`: rain/fog source code and required numerical assets.
@@ -25,7 +25,7 @@ The model maps camera and LiDAR features to a shared BEV space, dynamically weig
 
 ## Environment and installation
 
-Use Linux, Python 3.10, one NVIDIA RTX 4090, and a CUDA-enabled PyTorch build matching your CUDA toolkit. Install PyTorch and its matching torchvision build first. From an MMDetection3D 1.4.0 checkout, place `singlefusion.py`, `corruptions.py`, and `weather_assets/` beside the BEVFusion project package. Keep the configuration at a location you choose.
+Use Linux, Python 3.10, and a CUDA-enabled PyTorch build matching your CUDA toolkit. The manuscript's reported run used two NVIDIA RTX 4090 GPUs with a batch size of 2 per GPU; the supplied command also supports a single RTX 4090 with a batch size of 2. Install PyTorch and its matching torchvision build first. From an MMDetection3D 1.4.0 checkout, place `singlefusion.py`, `corruptions.py`, and `weather_assets/` beside the BEVFusion project package. Keep `config.py` at a location you choose.
 
 Set `PROJECT_ROOT` to this project directory, then install the dependencies from the MMDetection3D root:
 
@@ -44,11 +44,11 @@ Set `train_ann_file` and `clean_count` in the configuration. `clean_count` is th
 
 ```bash
 export POHANG_DATA_ROOT=/path/to/pohang
-export CONFIG_FILE=/path/to/singlefusion_attention.py
+export CONFIG_FILE=/path/to/config.py
 export WORK_DIR=/path/to/work_dir
 python tools/train.py "$CONFIG_FILE" --work-dir "$WORK_DIR"
 ```
 
-The per-GPU batch size is 2. Install `PyMieScatt` through `requirements.txt` for the bundled rain model. No dataset, annotation PKL, or detector checkpoint is included.
+The config uses 40 epochs and a per-GPU batch size of 2. Install `PyMieScatt` through `requirements.txt` for the bundled rain model. No dataset, annotation PKL, or detector checkpoint is included.
 
 The dataset will be made publicly available upon acceptance of the associated paper.

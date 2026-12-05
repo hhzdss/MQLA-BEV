@@ -864,10 +864,10 @@ class MaritimeRobustnessCorruptionFinalThree(MaritimeRobustnessCorruption):
 @DATASETS.register_module()
 class PohangBalancedOnlineCorruptionDataset(PohangDatasetKeepEmpty):
     GROUP_RATIOS = (
-        ('full_camera_dropout', 0.27266666666666667),
-        ('partial_camera_dropout', 0.09133333333333334),
-        ('single_other', 0.36333333333333335),
-        ('compound', 0.09133333333333334),
+        ('full_camera_dropout', 0.255625),
+        ('partial_camera_dropout', 0.085625),
+        ('single_other', 0.340625),
+        ('compound', 0.085625),
     )
 
     def __init__(
